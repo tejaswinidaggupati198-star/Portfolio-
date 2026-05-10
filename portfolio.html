@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tejaswini | ECE Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #020810;
+    --bg2: #040d1a;
+    --cyan: #00f5ff;
+    --green: #00ff9d;
+    --amber: #ffb700;
+    --text: #c8e6f5;
+    --dim: #4a7a9b;
+    --card: rgba(0,245,255,0.04);
+    --border: rgba(0,245,255,0.15);
+    --glow: 0 0 20px rgba(0,245,255,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS BG ── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── SCANLINE OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.07) 2px,
+      rgba(0,0,0,0.07) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(2,8,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--cyan);
+    letter-spacing: 0.2em;
+    text-shadow: var(--glow);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; }
+
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--dim);
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cyan); text-shadow: var(--glow); }
+
+  /* ── WRAPPER ── */
+  main { position: relative; z-index: 2; }
+
+  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 8rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--green);
+    letter-spacing: 0.25em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+  }
+
+  .hero-name {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: #fff;
+    text-shadow: 0 0 60px rgba(0,245,255,0.4);
+    animation: fadeUp 0.6s 0.15s ease both;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-name span { color: var(--cyan); }
+
+  .hero-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--dim);
+    margin-top: 1.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-sub .highlight { color: var(--amber); }
+
+  .hero-desc {
+    max-width: 600px;
+    margin-top: 2rem;
+    color: #7aa8c7;
+    font-size: 1.05rem;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.45s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  .btn {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    padding: 0.9rem 2.4rem;
+    text-decoration: none;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    position: relative;
+  }
+
+  .btn:hover {
+    background: var(--cyan);
+    color: var(--bg);
+    box-shadow: 0 0 30px rgba(0,245,255,0.5);
+  }
+
+  .btn-filled {
+    background: var(--cyan);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-filled:hover {
+    background: transparent;
+    color: var(--cyan);
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--green);
+    letter-spacing: 0.3em;
+    margin-bottom: 0.8rem;
+  }
+
+  .sec-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .sec-title span { color: var(--cyan); }
+
+  .sec-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-avatar {
+    position: relative;
+  }
+
+  .avatar-frame {
+    width: 260px;
+    height: 260px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px);
+  }
+
+  .avatar-frame::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, var(--cyan), transparent 60%);
+    clip-path: polygon(20px 0%, 100% 0%, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0% 100%, 0% 20px);
+    z-index: -1;
+    opacity: 0.5;
+  }
+
+  .avatar-inner {
+    font-family: 'Orbitron', monospace;
+    font-size: 5rem;
+    color: var(--cyan);
+    text-shadow: var(--glow);
+    line-height: 1;
+  }
+
+  .avatar-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--cyan);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .avatar-corner.tl { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+  .avatar-corner.br { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+
+  .about-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .stat-box {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 1rem 1.2rem;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .skill-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 40px rgba(0,245,255,0.12);
+  }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(0,245,255,0.2);
+    color: var(--dim);
+    letter-spacing: 0.08em;
+    background: rgba(0,245,255,0.04);
+    transition: all 0.2s;
+  }
+
+  .tag:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .skill-bar-wrap {
+    margin-top: 1rem;
+  }
+
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--dim);
+    margin-bottom: 0.3rem;
+  }
+
+  .skill-bar-track {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    box-shadow: 0 0 8px var(--cyan);
+    animation: growBar 1.5s ease both;
+    transform-origin: left;
+  }
+
+  @keyframes growBar {
+    from { width: 0 !important; }
+    to {}
+  }
+
+  /* ── PROJECTS ── */
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .project-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 50px rgba(0,245,255,0.1);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .proj-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: rgba(0,245,255,0.3);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.8rem;
+  }
+
+  .proj-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+
+  .proj-desc {
+    font-size: 0.9rem;
+    color: #7aa8c7;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .proj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.7rem;
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.25);
+    color: var(--green);
+    letter-spacing: 0.08em;
+  }
+
+  .proj-featured {
+    grid-column: span 2;
+  }
+
+  .featured-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 0.15rem 0.6rem;
+    letter-spacing: 0.15em;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--cyan), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(0,245,255,0.07);
+  }
+
+  .tl-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan);
+    transform: translateX(-4px);
+  }
+
+  .tl-date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-org {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .tl-desc {
+    font-size: 0.92rem;
+    color: #7aa8c7;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+    padding-bottom: 8rem;
+  }
+
+  #contact .sec-line { margin: 0 auto 3.5rem; }
+
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 1.5rem 2.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .contact-card:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 30px rgba(0,245,255,0.15);
+    transform: translateY(-4px);
+  }
+
+  .contact-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .contact-card-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-card-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── CURSOR BLINK ── */
+  .blink::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+    color: var(--cyan);
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    #skills .skills-grid { grid-template-columns: 1fr 1fr; }
+    #projects .projects-grid { grid-template-columns: 1fr; }
+    .proj-featured { grid-column: span 1; }
+  }
+
+  @media (max-width: 580px) {
+    #skills .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">T.N&nbsp;&nbsp;//&nbsp;&nbsp;ECE</div>
+  <div class="nav-links">
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#experience">EDUCATION</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">ELECTRONICS &amp; COMMUNICATION ENGINEER</div>
+  <h1 class="hero-name">TEJA<span>SWINI</span><br>N.</h1>
+  <p class="hero-sub">
+    Student ID: <span class="highlight">N210332</span> &nbsp;|&nbsp;
+    Specializing in <span class="highlight">Quantum · MATLAB · VLSI · IoT</span>
+  </p>
+  <p class="hero-desc">
+    Bridging the quantum and classical worlds — designing RF circuits, 
+    programming silicon with Verilog, and bringing hardware to life 
+    with Arduino and IoT systems.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-filled">VIEW PROJECTS</a>
+    <a href="#contact" class="btn">GET IN TOUCH</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label fade-in">// 01. ABOUT</div>
+  <h2 class="sec-title fade-in">Who I <span>Am</span></h2>
+  <div class="sec-line fade-in"></div>
+  <div class="about-grid">
+    <div class="about-avatar fade-in">
+      <div class="avatar-frame">
+        <div class="avatar-corner tl"></div>
+        <div class="avatar-corner br"></div>
+        <div class="avatar-inner">⚡</div>
+      </div>
+      <div class="about-stat-grid">
+        <div class="stat-box">
+          <div class="stat-num">90nm</div>
+          <div class="stat-label">CMOS NODE</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2.4G</div>
+          <div class="stat-label">RF DESIGN</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">PROJECTS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">TECH STACKS</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <p style="margin-bottom:1.2rem; color:#a0c8e0; font-size:1.05rem; line-height:1.8;">
+        I'm an Electronics &amp; Communication Engineering student with a deep passion for 
+        the intersection of hardware and emerging technologies. My work spans from designing 
+        Low Noise Amplifiers at the transistor level to orchestrating IoT ecosystems.
+      </p>
+      <p style="margin-bottom:1.2rem; color:#7aa8c7; line-height:1.8;">
+        Currently focused on a 2.4 GHz RF LNA using 90 nm CMOS with inductive 
+        source degeneration — achieving sub-2dB noise figure while maintaining 
+        IIP3 &gt; 0 dBm linearity. Simultaneously exploring quantum computing 
+        fundamentals and VLSI physical design workflows.
+      </p>
+      <p style="color:#7aa8c7; line-height:1.8;">
+        I believe the best engineers can speak both the language of equations 
+        and the language of code. Whether it's MATLAB simulations, Verilog RTL 
+        blocks, or a live IoT dashboard — I build things that work.
+      </p>
+      <div class="skill-tags" style="margin-top:2rem;">
+        <span class="tag">RF CIRCUITS</span>
+        <span class="tag">QUANTUM COMPUTING</span>
+        <span class="tag">VLSI DESIGN</span>
+        <span class="tag">EMBEDDED SYSTEMS</span>
+        <span class="tag">SIGNAL PROCESSING</span>
+        <span class="tag">FPGA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label fade-in">// 02. EXPERTISE</div>
+  <h2 class="sec-title fade-in">Technical <span>Skills</span></h2>
+  <div class="sec-line fade-in"></div>
+  <div class="skills-grid">
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">QUANTUM COMPUTING</div>
+      <p style="font-size:0.88rem; color:#7aa8c7; line-height:1.7;">Quantum gates, superposition, entanglement, and quantum algorithms. Exploring Qiskit-based circuit design and variational methods.</p>
+      <div class="skill-tags"><span class="tag">Qiskit</span><span class="tag">Quantum Gates</span><span class="tag">VQE</span><span class="tag">Bloch Sphere</span></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>82%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">MATLAB / SIMULINK</div>
+      <p style="font-size:0.88rem; color:#7aa8c7; line-height:1.7;">RF system simulation, DSP, control systems, FOC motor drives, and signal analysis. BLDC Field-Oriented Control in Simulink.</p>
+      <div class="skill-tags"><span class="tag">Simulink</span><span class="tag">FOC</span><span class="tag">DSP</span><span class="tag">RF Toolbox</span></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔷</div>
+      <div class="skill-name">VERILOG / VLSI</div>
+      <p style="font-size:0.88rem; color:#7aa8c7; line-height:1.7;">RTL design, synthesis, physical design flow — floorplanning, placement, routing. Understanding of timing closure and DRC.</p>
+      <div class="skill-tags"><span class="tag">Verilog</span><span class="tag">RTL</span><span class="tag">Synthesis</span><span class="tag">STA</span></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔌</div>
+      <div class="skill-name">ARDUINO / EMBEDDED</div>
+      <p style="font-size:0.88rem; color:#7aa8c7; line-height:1.7;">Microcontroller programming, sensor interfacing, real-time control, serial comms, PWM, ADC, and embedded C firmware.</p>
+      <div class="skill-tags"><span class="tag">Arduino</span><span class="tag">C/C++</span><span class="tag">I2C/SPI</span><span class="tag">PWM</span></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>92%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">IoT SYSTEMS</div>
+      <p style="font-size:0.88rem; color:#7aa8c7; line-height:1.7;">End-to-end IoT pipelines: sensors → MCU → cloud. MQTT, ESP32, ThingSpeak dashboards, and edge processing.</p>
+      <div class="skill-tags"><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">ThingSpeak</span><span class="tag">Node-RED</span></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>88%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📡</div>
+      <div class="skill-name">RF CIRCUIT DESIGN</div>
+      <p style="font-size:0.88rem; color:#7aa8c7; line-height:1.7;">LNA design at 2.4 GHz in 90 nm CMOS. S-parameters, impedance matching, noise figure, IIP3, P1dB, and Rollett stability.</p>
+      <div class="skill-tags"><span class="tag">LNA</span><span class="tag">S-Params</span><span class="tag">IIP3</span><span class="tag">Cadence</span></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span>87%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:87%"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label fade-in">// 03. PROJECTS</div>
+  <h2 class="sec-title fade-in">Selected <span>Work</span></h2>
+  <div class="sec-line fade-in"></div>
+  <div class="projects-grid">
+
+    <div class="project-card proj-featured fade-in">
+      <div class="featured-badge">★ FEATURED PROJECT</div>
+      <div class="proj-number">PROJECT_01</div>
+      <div class="proj-title">2.4 GHz LNA in 90 nm CMOS — Inductive Source Degeneration</div>
+      <p class="proj-desc">
+        Designed a Low Noise Amplifier for the ISM 2.4 GHz band using a cascode topology with inductive source degeneration in 90 nm CMOS. Achieved sub-2 dB noise figure with IIP3 &gt; 0 dBm and gain &gt; 15 dB. Complete analysis of S-parameters, Rollett K-factor stability, small-signal equivalent circuit, bias network, and benchmarking against Andreani, Shaeffer, and Lee reference designs. Full 30-page academic report produced.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">CMOS 90nm</span>
+        <span class="chip">RF Design</span>
+        <span class="chip">Cadence</span>
+        <span class="chip">S-Parameters</span>
+        <span class="chip">Noise Figure</span>
+        <span class="chip">IIP3 / P1dB</span>
+        <span class="chip">MATLAB</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="proj-number">PROJECT_02</div>
+      <div class="proj-title">BLDC FOC Motor Control — Simulink</div>
+      <p class="proj-desc">
+        Field-Oriented Control (FOC) of a BLDC/PMSM motor implemented in MATLAB/Simulink. Full topology including Clarke/Park transforms, speed and d-q current PI controllers, space vector modulation, and PMSM plant model. Verified torque ripple reduction and dynamic speed tracking.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">FOC</span><span class="chip">PI Control</span><span class="chip">PMSM</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="proj-number">PROJECT_03</div>
+      <div class="proj-title">Smart Environmental IoT Monitor</div>
+      <p class="proj-desc">
+        ESP32-based IoT node collecting temperature, humidity, air quality, and light data. Data streamed via MQTT to a ThingSpeak cloud dashboard with threshold alerts and Node-RED automation flows. Low-power sleep mode for battery life optimization.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">ESP32</span><span class="chip">MQTT</span><span class="chip">IoT</span><span class="chip">ThingSpeak</span><span class="chip">Node-RED</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="proj-number">PROJECT_04</div>
+      <div class="proj-title">4-bit ALU in Verilog — VLSI Flow</div>
+      <p class="proj-desc">
+        RTL design of a 4-bit ALU supporting arithmetic and logical operations. Full VLSI physical design flow: synthesis with Synopsys Design Compiler, floorplanning, standard cell placement, clock tree synthesis, and routed layout with DRC/LVS clean sign-off.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">Verilog</span><span class="chip">RTL</span><span class="chip">Synopsys</span><span class="chip">Floorplan</span><span class="chip">CTS</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="proj-number">PROJECT_05</div>
+      <div class="proj-title">Quantum Entanglement Simulation — Qiskit</div>
+      <p class="proj-desc">
+        Implemented Bell state preparation circuits, quantum teleportation protocol, and a Variational Quantum Eigensolver (VQE) for H₂ molecule ground state estimation using Qiskit on IBM Quantum simulator. Analyzed measurement statistics vs. theoretical expectation.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">Qiskit</span><span class="chip">Quantum</span><span class="chip">VQE</span><span class="chip">IBM Quantum</span><span class="chip">Bell States</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="proj-number">PROJECT_06</div>
+      <div class="proj-title">Arduino Home Automation with Voice Control</div>
+      <p class="proj-desc">
+        Arduino Mega-based home automation hub controlling lights, fans, and appliances via relay modules. Integrated HC-05 Bluetooth for Android app control and a voice recognition module for hands-free operation. Real-time status shown on a 16×2 LCD.
+      </p>
+      <div class="proj-chips">
+        <span class="chip">Arduino</span><span class="chip">Bluetooth</span><span class="chip">Relay</span><span class="chip">Embedded C</span><span class="chip">Voice Control</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label fade-in">// 04. EDUCATION</div>
+  <h2 class="sec-title fade-in">Academic <span>Journey</span></h2>
+  <div class="sec-line fade-in"></div>
+  <div class="timeline">
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2021 – 2025</div>
+      <div class="tl-title">B.Tech — Electronics &amp; Communication Engineering</div>
+      <div class="tl-org">Academic Year: 2024–2025 &nbsp;|&nbsp; ID: N210332</div>
+      <p class="tl-desc">Core coursework in RF &amp; microwave circuits, VLSI design, embedded systems, digital signal processing, control systems, and quantum electronics. Faculty-guided research on LNA design and physical design flows.</p>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2024</div>
+      <div class="tl-title">RF Circuit Design — Research Project</div>
+      <div class="tl-org">Faculty-Guided Academic Research</div>
+      <p class="tl-desc">In-depth research on 2.4 GHz LNA design using 90 nm CMOS. Covered inductive source degeneration, noise analysis, linearity (IIP3/P1dB), and stability (Rollett K-factor). Full 30-page technical report benchmarked against published literature.</p>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2023</div>
+      <div class="tl-title">VLSI Physical Design — Course Project</div>
+      <div class="tl-org">University Lab</div>
+      <p class="tl-desc">Completed VLSI physical design flow from RTL to GDS: Verilog coding, logic synthesis, floorplanning, placement, CTS, routing, and signoff. Gained deep understanding of hard vs. soft macro distinction and timing closure.</p>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2022</div>
+      <div class="tl-title">IoT &amp; Embedded Systems Workshop</div>
+      <div class="tl-org">Technical Training</div>
+      <p class="tl-desc">Hands-on workshop on ESP32, MQTT-based cloud connectivity, sensor fusion, and real-time dashboards. Built an end-to-end IoT monitoring system during the program.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label" style="text-align:center;">// 05. CONTACT</div>
+  <h2 class="sec-title fade-in">Get In <span>Touch</span></h2>
+  <div class="sec-line fade-in"></div>
+  <p class="fade-in" style="color:#7aa8c7; max-width:520px; margin:0 auto; line-height:1.8; font-size:1rem;">
+    Open to internship opportunities, research collaborations, 
+    and technical discussions in RF, VLSI, quantum, and IoT domains.
+  </p>
+  <div class="contact-grid fade-in">
+    <a class="contact-card" href="mailto:tejaswini@example.com">
+      <div class="contact-card-icon">✉</div>
+      <div class="contact-card-label">EMAIL</div>
+      <div class="contact-card-val">tejaswini@example.com</div>
+    </a>
+    <a class="contact-card" href="#">
+      <div class="contact-card-icon">🔗</div>
+      <div class="contact-card-label">LINKEDIN</div>
+      <div class="contact-card-val">linkedin.com/in/tejaswini</div>
+    </a>
+    <a class="contact-card" href="#">
+      <div class="contact-card-icon">⌨</div>
+      <div class="contact-card-label">GITHUB</div>
+      <div class="contact-card-val">github.com/tejaswini</div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2025 TEJASWINI N. &nbsp;|&nbsp; ECE ENGINEER &nbsp;|&nbsp; BUILT WITH ⚡</span>
+</footer>
+
+<script>
+/* ── ANIMATED CIRCUIT BACKGROUND ── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, nodes = [], lines = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); init(); });
+
+class Node {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.r = Math.random() * 2 + 1;
+    this.pulse = Math.random() * Math.PI * 2;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.pulse += 0.02;
+    if (this.x < 0 || this.x > W) this.vx *= -1;
+    if (this.y < 0 || this.y > H) this.vy *= -1;
+  }
+}
+
+function init() {
+  const count = Math.floor(W * H / 14000);
+  nodes = Array.from({ length: count }, () => new Node());
+}
+init();
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Draw connections
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 160) {
+        const alpha = (1 - dist / 160) * 0.35;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.strokeStyle = `rgba(0,245,255,${alpha})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw nodes
+  nodes.forEach(n => {
+    n.update();
+    const pulse = 0.5 + 0.5 * Math.sin(n.pulse);
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r * (0.8 + 0.4 * pulse), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,245,255,${0.4 + 0.4 * pulse})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
